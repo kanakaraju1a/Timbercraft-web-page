@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Timbercraft Interiors – Wood Interior Design</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --wood-dark:   #5C3D2E;
+      --wood-mid:    #8B5E3C;
+      --wood-light:  #C49A6C;
+      --cream:       #FAF5EE;
+      --ivory:       #F2EBE0;
+      --sage:        #7D9B76;
+      --gold:        #D4A853;
+      --charcoal:    #3B2F2F;
+      --warm-gray:   #9E8E80;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* ======================== NAVBAR ======================== */
+    .navbar {
+      background: rgba(92, 61, 46, 0.97) !important;
+      backdrop-filter: blur(10px);
+      padding: 1.1rem 0;
+      box-shadow: 0 2px 20px rgba(92,61,46,0.25);
+      transition: all .3s ease;
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold) !important;
+      letter-spacing: 1px;
+    }
+    .navbar-brand span { color: #fff; }
+    .navbar-nav .nav-link {
+      color: rgba(255,255,255,0.85) !important;
+      font-size: .9rem;
+      letter-spacing: .8px;
+      font-weight: 400;
+      padding: .5rem 1rem !important;
+      transition: color .3s;
+    }
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active { color: var(--gold) !important; }
+    .navbar-toggler { border-color: var(--gold); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28212,168,83,1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+    .btn-nav {
+      background: var(--gold);
+      color: #fff !important;
+      border-radius: 25px;
+      padding: .45rem 1.4rem !important;
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: 1px;
+      transition: background .3s, transform .2s;
+    }
+    .btn-nav:hover { background: var(--wood-light); transform: translateY(-1px); }
+
+    /* ======================== HERO ======================== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(92,61,46,.7) 0%, rgba(139,94,60,.5) 50%, rgba(196,154,108,.4) 100%),
+                  url('https://images.unsplash.com/photo-1588854337115-1c67d9247e4d?w=1400&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(212,168,83,.2);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: .8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: .4rem 1.2rem;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,.85);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+    .btn-primary-wood {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      padding: .85rem 2.2rem;
+      font-size: .95rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      transition: all .3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary-wood:hover {
+      background: var(--wood-light);
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(212,168,83,.4);
+    }
+    .btn-outline-wood {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,.5);
+      border-radius: 30px;
+      padding: .85rem 2.2rem;
+      font-size: .95rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+      transition: all .3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-outline-wood:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-3px);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 3.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-stat h3 {
+      font-size: 2.2rem;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+    }
+    .hero-stat p { color: rgba(255,255,255,.7); font-size: .85rem; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ======================== SECTION TITLES ======================== */
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--wood-mid);
+      font-weight: 700;
+      margin-bottom: .6rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .section-title span { color: var(--wood-mid); font-style: italic; }
+    .section-subtitle {
+      color: var(--warm-gray);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 600px;
+    }
+    .divider-wood {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--wood-light));
+      border-radius: 2px;
+      margin: 1rem 0 2rem;
+    }
+
+    /* ======================== SERVICES ======================== */
+    .services-section { background: var(--ivory); padding: 6rem 0; }
+    .service-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 25px rgba(92,61,46,.08);
+      border: 1px solid rgba(196,154,108,.15);
+      transition: all .3s ease;
+      height: 100%;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(92,61,46,.15);
+      border-color: var(--wood-light);
+    }
+    .service-icon {
+      width: 70px; height: 70px;
+      background: linear-gradient(135deg, var(--wood-mid), var(--gold));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 1.8rem;
+      color: #fff;
+    }
+    .service-card h4 { font-size: 1.25rem; margin-bottom: .7rem; color: var(--charcoal); }
+    .service-card p { color: var(--warm-gray); font-size: .95rem; line-height: 1.7; }
+
+    /* ======================== ABOUT ======================== */
+    .about-section { padding: 6rem 0; background: var(--cream); }
+    .about-img-wrap { position: relative; }
+    .about-img-wrap img {
+      border-radius: 16px;
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      box-shadow: 0 20px 60px rgba(92,61,46,.2);
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      background: var(--gold);
+      color: #fff;
+      border-radius: 12px;
+      padding: 1.2rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(212,168,83,.4);
+    }
+    .about-badge h3 { font-size: 2rem; margin-bottom: .2rem; }
+    .about-badge p { font-size: .8rem; opacity: .9; letter-spacing: 1px; }
+    .feature-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start; }
+    .feature-icon {
+      width: 44px; height: 44px; min-width: 44px;
+      background: rgba(212,168,83,.15);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+    .feature-item h5 { font-size: 1rem; color: var(--charcoal); margin-bottom: .3rem; }
+    .feature-item p { color: var(--warm-gray); font-size: .9rem; line-height: 1.6; }
+
+    /* ======================== PORTFOLIO ======================== */
+    .portfolio-section { background: var(--charcoal); padding: 6rem 0; }
+    .portfolio-section .section-title { color: #fff; }
+    .portfolio-section .section-label { color: var(--gold); }
+    .portfolio-section .section-subtitle { color: rgba(255,255,255,.6); }
+    .portfolio-filter { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.7);
+      border-radius: 25px;
+      padding: .45rem 1.3rem;
+      font-size: .85rem;
+      cursor: pointer;
+      transition: all .3s;
+      letter-spacing: .5px;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+    .portfolio-card { position: relative; border-radius: 14px; overflow: hidden; cursor: pointer; }
+    .portfolio-card img {
+      width: 100%; height: 280px;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .portfolio-card:hover img { transform: scale(1.08); }
+    .portfolio-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(92,61,46,.9) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .3s;
+      display: flex; align-items: flex-end;
+      padding: 1.5rem;
+    }
+    .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+    .portfolio-overlay h5 { color: #fff; margin-bottom: .2rem; }
+    .portfolio-overlay span { color: var(--gold); font-size: .85rem; }
+
+    /* ======================== PROCESS ======================== */
+    .process-section { background: var(--ivory); padding: 6rem 0; }
+    .process-step { text-align: center; padding: 1.5rem; }
+    .process-num {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--wood-mid), var(--gold));
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin: 0 auto 1.2rem;
+      box-shadow: 0 8px 25px rgba(139,94,60,.35);
+    }
+    .process-step h5 { color: var(--charcoal); font-size: 1.1rem; margin-bottom: .5rem; }
+    .process-step p { color: var(--warm-gray); font-size: .9rem; line-height: 1.7; }
+    .process-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 1.5rem;
+    }
+    .process-connector i { color: var(--wood-light); font-size: 1.5rem; }
+
+    /* ======================== MATERIALS ======================== */
+    .materials-section { background: var(--cream); padding: 6rem 0; }
+    .material-card {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 5px 25px rgba(92,61,46,.1);
+      transition: all .3s;
+      height: 100%;
+    }
+    .material-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(92,61,46,.18); }
+    .material-card img { width: 100%; height: 220px; object-fit: cover; }
+    .material-card-body { background: #fff; padding: 1.5rem; }
+    .material-card-body h5 { color: var(--charcoal); margin-bottom: .5rem; }
+    .material-card-body p { color: var(--warm-gray); font-size: .9rem; }
+    .material-tag {
+      display: inline-block;
+      background: rgba(212,168,83,.15);
+      color: var(--gold);
+      border-radius: 12px;
+      padding: .2rem .8rem;
+      font-size: .78rem;
+      font-weight: 700;
+      margin-top: .6rem;
+    }
+
+    /* ======================== TESTIMONIALS ======================== */
+    .testimonials-section { background: linear-gradient(135deg, var(--wood-dark), var(--wood-mid)); padding: 6rem 0; }
+    .testimonials-section .section-title { color: #fff; }
+    .testimonials-section .section-label { color: var(--gold); }
+    .testimonials-section .section-subtitle { color: rgba(255,255,255,.65); }
+    .testimonial-card {
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 16px;
+      padding: 2.5rem;
+      height: 100%;
+      position: relative;
+    }
+    .testimonial-card .quote-icon {
+      position: absolute;
+      top: 1.5rem; right: 2rem;
+      font-size: 3.5rem;
+      color: rgba(212,168,83,.3);
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+    }
+    .testimonial-card p { color: rgba(255,255,255,.85); line-height: 1.8; font-size: .97rem; margin-bottom: 1.5rem; }
+    .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+    .testimonial-author img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+    .testimonial-author h6 { color: #fff; margin-bottom: .1rem; font-size: .95rem; }
+    .testimonial-author span { color: var(--gold); font-size: .82rem; }
+    .stars { color: var(--gold); font-size: .85rem; margin-bottom: 1rem; }
+
+    /* ======================== PRICING ======================== */
+    .pricing-section { background: var(--ivory); padding: 6rem 0; }
+    .pricing-card {
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: all .3s;
+      height: 100%;
+      border: 2px solid transparent;
+    }
+    .pricing-card.basic { background: #fff; border-color: rgba(196,154,108,.3); }
+    .pricing-card.popular { background: var(--wood-dark); border-color: var(--gold); transform: scale(1.04); }
+    .pricing-card.premium { background: #fff; border-color: rgba(196,154,108,.3); }
+    .pricing-card:hover { transform: scale(1.04); box-shadow: 0 20px 50px rgba(92,61,46,.15); }
+    .pricing-card.popular:hover { transform: scale(1.06); }
+    .plan-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      border-radius: 15px;
+      padding: .25rem .9rem;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+    .price-num { font-size: 3rem; font-family: 'Playfair Display', serif; line-height: 1; }
+    .pricing-card.popular .price-num,
+    .pricing-card.popular h4,
+    .pricing-card.popular p,
+    .pricing-card.popular ul li { color: rgba(255,255,255,.9); }
+    .pricing-card.popular .feature-check { color: var(--gold); }
+    .pricing-card ul { list-style: none; padding: 0; margin: 1.5rem 0; text-align: left; }
+    .pricing-card ul li {
+      padding: .5rem 0;
+      color: var(--warm-gray);
+      font-size: .93rem;
+      display: flex; align-items: center; gap: .6rem;
+      border-bottom: 1px solid rgba(196,154,108,.1);
+    }
+    .feature-check { color: var(--sage); font-size: 1rem; }
+
+    /* ======================== TEAM ======================== */
+    .team-section { background: var(--cream); padding: 6rem 0; }
+    .team-card {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(92,61,46,.08);
+      transition: all .3s;
+      text-align: center;
+    }
+    .team-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(92,61,46,.15); }
+    .team-card img { width: 100%; height: 280px; object-fit: cover; object-position: top; }
+    .team-card-body { padding: 1.5rem; }
+    .team-card h5 { color: var(--charcoal); margin-bottom: .2rem; }
+    .team-card span { color: var(--wood-mid); font-size: .88rem; }
+    .team-socials { display: flex; justify-content: center; gap: .8rem; margin-top: 1rem; }
+    .team-socials a {
+      width: 34px; height: 34px;
+      background: rgba(196,154,108,.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--wood-mid);
+      font-size: .9rem;
+      transition: all .3s;
+      text-decoration: none;
+    }
+    .team-socials a:hover { background: var(--gold); color: #fff; }
+
+    /* ======================== BLOG ======================== */
+    .blog-section { background: var(--ivory); padding: 6rem 0; }
+    .blog-card {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(92,61,46,.08);
+      transition: all .3s;
+      height: 100%;
+    }
+    .blog-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(92,61,46,.14); }
+    .blog-card img { width: 100%; height: 220px; object-fit: cover; transition: transform .4s; }
+    .blog-card:hover img { transform: scale(1.05); }
+    .blog-card-body { padding: 1.6rem; }
+    .blog-cat {
+      display: inline-block;
+      background: rgba(139,94,60,.12);
+      color: var(--wood-mid);
+      border-radius: 12px;
+      padding: .2rem .8rem;
+      font-size: .78rem;
+      font-weight: 700;
+      margin-bottom: .8rem;
+      letter-spacing: .5px;
+    }
+    .blog-card h5 { color: var(--charcoal); font-size: 1.1rem; margin-bottom: .7rem; line-height: 1.4; }
+    .blog-card p { color: var(--warm-gray); font-size: .9rem; line-height: 1.7; }
+    .blog-meta { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; font-size: .82rem; color: var(--warm-gray); }
+    .blog-meta i { color: var(--gold); }
+
+    /* ======================== GALLERY STRIP ======================== */
+    .gallery-strip { background: var(--charcoal); padding: 2rem 0; overflow: hidden; }
+    .gallery-scroll { display: flex; gap: 1rem; animation: scrollGallery 30s linear infinite; width: max-content; }
+    .gallery-scroll img { width: 200px; height: 130px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+    @keyframes scrollGallery {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ======================== CONTACT ======================== */
+    .contact-section { background: var(--cream); padding: 6rem 0; }
+    .contact-info-card {
+      background: var(--wood-dark);
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      height: 100%;
+    }
+    .contact-info-card h3 { color: #fff; font-size: 1.8rem; margin-bottom: 1rem; }
+    .contact-info-card p { color: rgba(255,255,255,.7); line-height: 1.8; margin-bottom: 2rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+    .contact-item-icon {
+      width: 44px; height: 44px; min-width: 44px;
+      background: rgba(212,168,83,.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+    .contact-item h6 { color: rgba(255,255,255,.6); font-size: .78rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: .2rem; }
+    .contact-item p { color: #fff; font-size: .95rem; margin: 0; }
+    .contact-form-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 3rem;
+      box-shadow: 0 10px 40px rgba(92,61,46,.1);
+      height: 100%;
+    }
+    .form-control, .form-select {
+      border: 1px solid rgba(196,154,108,.35);
+      border-radius: 10px;
+      padding: .75rem 1rem;
+      font-size: .9rem;
+      color: var(--charcoal);
+      background: var(--cream);
+      transition: all .3s;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--wood-mid);
+      box-shadow: 0 0 0 3px rgba(139,94,60,.12);
+      background: #fff;
+    }
+    .form-label { font-weight: 700; font-size: .83rem; color: var(--charcoal); letter-spacing: .5px; margin-bottom: .4rem; }
+
+    /* ======================== NEWSLETTER ======================== */
+    .newsletter-section {
+      background: linear-gradient(135deg, var(--gold), var(--wood-mid));
+      padding: 4.5rem 0;
+    }
+    .newsletter-section h2 { color: #fff; font-size: 2.2rem; margin-bottom: .5rem; }
+    .newsletter-section p { color: rgba(255,255,255,.85); font-size: 1rem; }
+    .newsletter-form { display: flex; gap: .8rem; flex-wrap: wrap; justify-content: center; margin-top: 1.5rem; }
+    .newsletter-form input {
+      flex: 1; min-width: 260px;
+      border: none;
+      border-radius: 30px;
+      padding: .8rem 1.5rem;
+      font-size: .9rem;
+      outline: none;
+    }
+    .newsletter-form button {
+      background: var(--wood-dark);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      padding: .8rem 2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .3s;
+    }
+    .newsletter-form button:hover { background: var(--charcoal); transform: translateY(-2px); }
+
+    /* ======================== FOOTER ======================== */
+    footer {
+      background: var(--charcoal);
+      padding: 5rem 0 0;
+      color: rgba(255,255,255,.7);
+    }
+    .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); margin-bottom: 1rem; }
+    .footer-brand span { color: #fff; }
+    footer p { font-size: .9rem; line-height: 1.8; max-width: 300px; }
+    .footer-socials { display: flex; gap: .7rem; margin-top: 1.5rem; }
+    .footer-socials a {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.7);
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all .3s;
+    }
+    .footer-socials a:hover { background: var(--gold); color: #fff; transform: translateY(-3px); }
+    .footer-heading { color: #fff; font-size: 1.05rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 1.5rem; font-family: 'Lato', sans-serif; }
+    .footer-links { list-style: none; padding: 0; }
+    .footer-links li { margin-bottom: .7rem; }
+    .footer-links a {
+      color: rgba(255,255,255,.6);
+      text-decoration: none;
+      font-size: .9rem;
+      transition: color .3s;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-links a i { font-size: .65rem; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 1.5rem 0;
+      margin-top: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p { font-size: .85rem; margin: 0; }
+    .footer-bottom-links { display: flex; gap: 1.5rem; }
+    .footer-bottom-links a { color: rgba(255,255,255,.5); text-decoration: none; font-size: .82rem; transition: color .3s; }
+    .footer-bottom-links a:hover { color: var(--gold); }
+
+    /* ======================== SCROLL TO TOP ======================== */
+    #scrollTop {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      width: 46px; height: 46px;
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      display: none;
+      align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(212,168,83,.5);
+      transition: all .3s;
+      z-index: 999;
+    }
+    #scrollTop:hover { background: var(--wood-dark); transform: translateY(-3px); }
+    #scrollTop.show { display: flex; }
+
+    /* ======================== COUNTERS ======================== */
+    .counters-section { background: var(--wood-mid); padding: 4rem 0; }
+    .counter-item { text-align: center; }
+    .counter-item h2 { font-size: 3rem; color: #fff; margin-bottom: .2rem; }
+    .counter-item p { color: rgba(255,255,255,.75); font-size: .9rem; letter-spacing: 1.5px; text-transform: uppercase; }
+
+    /* ======================== ANIMATIONS ======================== */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero-stats { gap: 1.5rem; }
+      .about-badge { position: static; margin-top: 1.5rem; display: inline-block; }
+      .pricing-card.popular { transform: scale(1); }
+      .contact-form-card { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Timber<span>craft</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#materials">Materials</a></li>
+        <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+        <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn-nav nav-link ms-2">Get a Quote</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="bi bi-gem me-2"></i>Luxury Wood Interiors</div>
+      <h1>Where Nature Meets<br/><em>Timeless Elegance</em></h1>
+      <p>Bespoke wood interior design that transforms your space into a warm, inviting sanctuary. Crafted with precision, inspired by nature.</p>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="#portfolio" class="btn-primary-wood"><i class="bi bi-eye me-2"></i>View Our Work</a>
+        <a href="#contact" class="btn-outline-wood"><i class="bi bi-telephone me-2"></i>Book Consultation</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><h3>450+</h3><p>Projects Done</p></div>
+        <div class="hero-stat"><h3>18yr</h3><p>Experience</p></div>
+        <div class="hero-stat"><h3>98%</h3><p>Happy Clients</p></div>
+        <div class="hero-stat"><h3>40+</h3><p>Wood Species</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== COUNTERS ==================== -->
+<section class="counters-section">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3 counter-item fade-in-up">
+        <h2><i class="bi bi-house-heart-fill"></i></h2>
+        <p>Homes Transformed</p>
+      </div>
+      <div class="col-6 col-md-3 counter-item fade-in-up">
+        <h2><i class="bi bi-award-fill"></i></h2>
+        <p>Design Awards</p>
+      </div>
+      <div class="col-6 col-md-3 counter-item fade-in-up">
+        <h2><i class="bi bi-tree-fill"></i></h2>
+        <p>Sustainable Sourcing</p>
+      </div>
+      <div class="col-6 col-md-3 counter-item fade-in-up">
+        <h2><i class="bi bi-people-fill"></i></h2>
+        <p>Expert Craftsmen</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICES ==================== -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <span class="section-label"><i class="bi bi-tools me-2"></i>What We Offer</span>
+      <h2 class="section-title">Our <span>Crafted</span> Services</h2>
+      <div class="divider-wood mx-auto"></div>
+      <p class="section-subtitle mx-auto">From concept to creation, we deliver exceptional wood interior experiences tailored to your lifestyle.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-house-door"></i></div>
+          <h4>Interior Design</h4>
+          <p>Complete interior design consultations blending natural wood elements with your personal aesthetic for stunning living spaces.</p>
+          <a href="#" class="text-decoration-none mt-3 d-inline-block" style="color:var(--wood-mid);font-weight:700;font-size:.88rem;">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-table"></i></div>
+          <h4>Custom Furniture</h4>
+          <p>Handcrafted bespoke furniture pieces built to your exact specifications using premium hardwoods and sustainable materials.</p>
+          <a href="#" class="text-decoration-none mt-3 d-inline-block" style="color:var(--wood-mid);font-weight:700;font-size:.88rem;">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-layout-wtf"></i></div>
+          <h4>Wood Wall Paneling</h4>
+          <p>Transform any room with expertly installed decorative wood paneling, adding depth, warmth and architectural character.</p>
+          <a href="#" class="text-decoration-none mt-3 d-inline-block" style="color:var(--wood-mid);font-weight:700;font-size:.88rem;">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-grid-3x3-gap"></i></div>
+          <h4>Flooring Solutions</h4>
+          <p>Solid hardwood and engineered flooring installation with expert finishing for a seamless, luxurious underfoot experience.</p>
+          <a href="#" class="text-decoration-none mt-3 d-inline-block" style="color:var(--wood-mid);font-weight:700;font-size:.88rem;">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-door-open"></i></div>
+          <h4>Doors & Cabinetry</h4>
+          <p>Custom wooden doors, kitchen cabinetry and storage solutions crafted with precision joinery and beautiful wood grain finishes.</p>
+          <a href="#" class="text-decoration-none mt-3 d-inline-block" style="color:var(--wood-mid);font-weight:700;font-size:.88rem;">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-stars"></i></div>
+          <h4>Restoration & Refinishing</h4>
+          <p>Breathe new life into aging wood surfaces with our expert restoration, staining and refinishing services for lasting beauty.</p>
+          <a href="#" class="text-decoration-none mt-3 d-inline-block" style="color:var(--wood-mid);font-weight:700;font-size:.88rem;">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 fade-in-up">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=80" alt="Wood Interior Workshop"/>
+          <div class="about-badge">
+            <h3>18+</h3>
+            <p>Years of Craftsmanship</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-in-up">
+        <span class="section-label"><i class="bi bi-info-circle me-2"></i>About Timbercraft</span>
+        <h2 class="section-title">We Bring Wood's <span>Natural Soul</span> Into Your Home</h2>
+        <div class="divider-wood"></div>
+        <p class="mb-4" style="color:var(--warm-gray);line-height:1.9;">At Timbercraft Interiors, we believe the natural beauty of wood is unmatched. Every grain tells a story. Every piece we craft carries the warmth and character that only genuine timber can bring to a space.</p>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-patch-check"></i></div>
+          <div>
+            <h5>Certified Artisans</h5>
+            <p>Our team holds international certifications in woodworking and interior design, ensuring every project meets the highest standards.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-tree"></i></div>
+          <div>
+            <h5>Sustainably Sourced</h5>
+            <p>We partner only with FSC-certified suppliers, ensuring every piece of wood is ethically and sustainably harvested.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+          <div>
+            <h5>Lifetime Guarantee</h5>
+            <p>Every installation comes with our lifetime craftsmanship guarantee — because great work should stand the test of time.</p>
+          </div>
+        </div>
+        <a href="#portfolio" class="btn-primary-wood mt-2"><i class="bi bi-collection me-2"></i>See Our Portfolio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PORTFOLIO ==================== -->
+<section class="portfolio-section" id="portfolio">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <span class="section-label"><i class="bi bi-collection me-2"></i>Our Work</span>
+      <h2 class="section-title">Featured <span>Projects</span></h2>
+      <div class="divider-wood mx-auto"></div>
+      <p class="section-subtitle mx-auto">A curated selection of our finest wood interior projects across residential and commercial spaces.</p>
+    </div>
+    <div class="portfolio-filter mb-4 justify-content-center d-flex flex-wrap gap-2 fade-in-up">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Living Room</button>
+      <button class="filter-btn">Kitchen</button>
+      <button class="filter-btn">Bedroom</button>
+      <button class="filter-btn">Commercial</button>
+      <button class="filter-btn">Outdoor</button>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="portfolio-card">
+          <img src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?w=600&q=80" alt="Living Room"/>
+          <div class="portfolio-overlay">
+            <div><h5>Nordic Living Room</h5><span>Residential · Oak</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="portfolio-card">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Kitchen"/>
+          <div class="portfolio-overlay">
+            <div><h5>Walnut Chef's Kitchen</h5><span>Residential · Walnut</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="portfolio-card">
+          <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=600&q=80" alt="Bedroom"/>
+          <div class="portfolio-overlay">
+            <div><h5>Zen Master Bedroom</h5><span>Residential · Teak</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="portfolio-card">
+          <img src="https://images.unsplash.com/photo-1567538096621-38d2284b23ff?w=600&q=80" alt="Office"/>
+          <div class="portfolio-overlay">
+            <div><h5>Executive Office Suite</h5><span>Commercial · Mahogany</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="portfolio-card">
+          <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?w=600&q=80" alt="Dining"/>
+          <div class="portfolio-overlay">
+            <div><h5>Rustic Dining Space</h5><span>Residential · Pine</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="portfolio-card">
+          <img src="https://images.unsplash.com/photo-1531971589569-0d9370cbe1e5?w=600&q=80" alt="Library"/>
+          <div class="portfolio-overlay">
+            <div><h5>Home Library Sanctuary</h5><span>Residential · Cherry</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5 fade-in-up">
+      <a href="#" class="btn-primary-wood"><i class="bi bi-grid me-2"></i>View All Projects</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROCESS ==================== -->
+<section class="process-section">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <span class="section-label"><i class="bi bi-diagram-3 me-2"></i>How We Work</span>
+      <h2 class="section-title">Our <span>Design Process</span></h2>
+      <div class="divider-wood mx-auto"></div>
+      <p class="section-subtitle mx-auto">A seamless journey from your vision to the final reveal — guided by our expert team every step of the way.</p>
+    </div>
+    <div class="row g-0 align-items-start">
+      <div class="col-6 col-md-2 process-step fade-in-up">
+        <div class="process-num">01</div>
+        <h5>Consultation</h5>
+        <p>We listen deeply to understand your vision, lifestyle and budget requirements.</p>
+      </div>
+      <div class="col-6 col-md-1 process-connector d-none d-md-flex fade-in-up">
+        <i class="bi bi-arrow-right-circle-fill"></i>
+      </div>
+      <div class="col-6 col-md-2 process-step fade-in-up">
+        <div class="process-num">02</div>
+        <h5>Design Concept</h5>
+        <p>Our designers create detailed concepts with material samples and 3D renders.</p>
+      </div>
+      <div class="col-6 col-md-1 process-connector d-none d-md-flex fade-in-up">
+        <i class="bi bi-arrow-right-circle-fill"></i>
+      </div>
+      <div class="col-6 col-md-2 process-step fade-in-up">
+        <div class="process-num">03</div>
+        <h5>Material Selection</h5>
+        <p>Choose from 40+ premium wood species and finishes sourced sustainably.</p>
+      </div>
+      <div class="col-6 col-md-1 process-connector d-none d-md-flex fade-in-up">
+        <i class="bi bi-arrow-right-circle-fill"></i>
+      </div>
+      <div class="col-6 col-md-2 process-step fade-in-up">
+        <div class="process-num">04</div>
+        <h5>Crafting</h5>
+        <p>Master artisans handcraft every element with traditional and modern techniques.</p>
+      </div>
+      <div class="col-6 col-md-1 process-connector d-none d-md-flex fade-in-up">
+        <i class="bi bi-arrow-right-circle-fill"></i>
+      </div>
+      <div class="col-6 col-md-2 process-step fade-in-up">
+        <div class="process-num">05</div>
+        <h5>Installation & Reveal</h5>
+        <p>Professional installation with meticulous attention to detail and final walkthrough.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MATERIALS ==================== -->
+<section class="materials-section" id="materials">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <span class="section-label"><i class="bi bi-tree me-2"></i>Our Materials</span>
+      <h2 class="section-title">Premium <span>Wood Species</span></h2>
+      <div class="divider-wood mx-auto"></div>
+      <p class="section-subtitle mx-auto">We work with the world's finest timber species, each chosen for its unique character, durability and beauty.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="material-card">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Oak"/>
+          <div class="material-card-body">
+            <h5>English Oak</h5>
+            <p>Classic strength with beautiful grain patterns, ideal for flooring and paneling.</p>
+            <span class="material-tag">Hardwood</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="material-card">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80" alt="Walnut"/>
+          <div class="material-card-body">
+            <h5>Black Walnut</h5>
+            <p>Rich, dark tones with exceptional figure. A premier choice for luxury furniture.</p>
+            <span class="material-tag">Premium</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="material-card">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&q=80" alt="Teak"/>
+          <div class="material-card-body">
+            <h5>Burmese Teak</h5>
+            <p>Exceptional durability and natural oils make it perfect for high-traffic areas.</p>
+            <span class="material-tag">Sustainable</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="material-card">
+          <img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80" alt="Reclaimed"/>
+          <div class="material-card-body">
+            <h5>Reclaimed Pine</h5>
+            <p>Character-rich reclaimed timber that tells a story while reducing environmental impact.</p>
+            <span class="material-tag">Eco-friendly</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GALLERY STRIP ==================== -->
+<div class="gallery-strip">
+  <div class="gallery-scroll">
+    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=70" alt=""/>
+    <img src="https://images.unsplash.com/photo-1583845112203-29329902332e?w=400&q=70" alt=""/>
+    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=70" alt=""/>
+    <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?w=400&q=70" alt=""/>
+    <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=400&q=70" alt=""/>
+    <img src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?w=400&q=70" alt=""/>
+    <img src="https://images.unsplash.com/photo-1531971589569-0d9370cbe1e5?w=400&q=70" alt=""/>
+    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=70" alt=""/>
+    <img src="https://images.unsplash.com/photo-1583845112203-29329902332e?w=400&q=70" alt=""/>
+    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=70" alt=""/>
+    <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?w=400&q=70" alt=""/>
+    <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=400&q=70" alt=""/>
+    <img src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?w=400&q=70" alt=""/>
+    <img src="https://images.unsplash.com/photo-1531971589569-0d9370cbe1e5?w=400&q=70" alt=""/>
+  </div>
+</div>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <span class="section-label"><i class="bi bi-chat-heart me-2"></i>Client Stories</span>
+      <h2 class="section-title">What Our <span>Clients</span> Say</h2>
+      <div class="divider-wood mx-auto"></div>
+      <p class="section-subtitle mx-auto">Hear from homeowners and businesses who have trusted us to transform their spaces.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="testimonial-card">
+          <div class="quote-icon">"</div>
+          <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p>Timbercraft completely transformed our living room. The oak paneling they installed is absolutely stunning — every guest asks about it. The craftsmanship is truly world-class.</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&q=80" alt="Sarah"/>
+            <div><h6>Sarah Mitchell</h6><span>Homeowner, Chelsea</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="testimonial-card">
+          <div class="quote-icon">"</div>
+          <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p>We hired Timbercraft for our restaurant renovation. The reclaimed wood feature wall became an Instagram sensation. The team was professional, punctual and delivered beyond our expectations.</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="James"/>
+            <div><h6>James Thornton</h6><span>Restaurant Owner</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="testimonial-card">
+          <div class="quote-icon">"</div>
+          <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+          <p>Our custom walnut kitchen cabinets are a dream come true. The team listened to every detail, offered brilliant suggestions and the final result is beyond what we imagined possible.</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Emma"/>
+            <div><h6>Emma & David Clarke</h6><span>Homeowners, Surrey</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRICING ==================== -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <span class="section-label"><i class="bi bi-tag me-2"></i>Investment</span>
+      <h2 class="section-title">Transparent <span>Pricing</span> Plans</h2>
+      <div class="divider-wood mx-auto"></div>
+      <p class="section-subtitle mx-auto">Clear, honest pricing with no hidden costs. Choose the package that fits your project perfectly.</p>
+    </div>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-md-4 fade-in-up">
+        <div class="pricing-card basic">
+          <i class="bi bi-house" style="font-size:2.5rem;color:var(--wood-light);"></i>
+          <h4 class="mt-3">Essential</h4>
+          <p style="color:var(--warm-gray);font-size:.9rem;">Perfect for single-room projects</p>
+          <div class="price-num mt-3" style="color:var(--wood-dark);">£1,200<span style="font-size:1rem;font-family:'Lato',sans-serif;color:var(--warm-gray);">/room</span></div>
+          <ul class="mt-3">
+            <li><i class="bi bi-check-circle-fill feature-check"></i>Design consultation (2hrs)</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>3 material samples</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>2D design plan</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>Standard wood species</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>1-year guarantee</li>
+            <li style="opacity:.4;"><i class="bi bi-x-circle"></i>3D visualisation</li>
+            <li style="opacity:.4;"><i class="bi bi-x-circle"></i>Premium materials</li>
+          </ul>
+          <a href="#contact" class="btn-outline-wood d-block text-center" style="color:var(--wood-dark);border-color:var(--wood-light);">Get Started</a>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="pricing-card popular">
+          <span class="plan-badge"><i class="bi bi-star-fill me-1"></i>Most Popular</span>
+          <i class="bi bi-house-heart" style="font-size:2.5rem;color:var(--gold);"></i>
+          <h4 class="mt-3">Premium</h4>
+          <p>Full home transformation package</p>
+          <div class="price-num mt-3" style="color:#fff;">£4,800<span style="font-size:1rem;font-family:'Lato',sans-serif;color:rgba(255,255,255,.6);">/project</span></div>
+          <ul class="mt-3">
+            <li><i class="bi bi-check-circle-fill feature-check"></i>Full design consultation</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>Unlimited material samples</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>3D renders & walkthrough</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>Premium wood species</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>5-year guarantee</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>Project manager assigned</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>Post-install care plan</li>
+          </ul>
+          <a href="#contact" class="btn-primary-wood d-block text-center">Get Started</a>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="pricing-card premium">
+          <i class="bi bi-building" style="font-size:2.5rem;color:var(--wood-light);"></i>
+          <h4 class="mt-3" style="color:var(--charcoal);">Commercial</h4>
+          <p style="color:var(--warm-gray);font-size:.9rem;">For offices, hotels & retail spaces</p>
+          <div class="price-num mt-3" style="color:var(--wood-dark);">Custom<span style="font-size:1rem;font-family:'Lato',sans-serif;color:var(--warm-gray);"> pricing</span></div>
+          <ul class="mt-3">
+            <li><i class="bi bi-check-circle-fill feature-check"></i>Site analysis & planning</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>Brand-aligned design</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>Full BIM modelling</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>Bulk material pricing</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>Lifetime guarantee</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>Dedicated account manager</li>
+            <li><i class="bi bi-check-circle-fill feature-check"></i>Annual maintenance plan</li>
+          </ul>
+          <a href="#contact" class="btn-outline-wood d-block text-center" style="color:var(--wood-dark);border-color:var(--wood-light);">Request Quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TEAM ==================== -->
+<section class="team-section" id="team">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <span class="section-label"><i class="bi bi-people me-2"></i>The Craftsmen</span>
+      <h2 class="section-title">Meet Our <span>Expert Team</span></h2>
+      <div class="divider-wood mx-auto"></div>
+      <p class="section-subtitle mx-auto">Passionate designers and master craftsmen who pour their heart into every project.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="Thomas"/>
+          <div class="team-card-body">
+            <h5>Thomas Harwood</h5>
+            <span>Founder & Master Craftsman</span>
+            <div class="team-socials">
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Amelia"/>
+          <div class="team-card-body">
+            <h5>Amelia Stone</h5>
+            <span>Lead Interior Designer</span>
+            <div class="team-socials">
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="team-card">
+          <img src="https://i.postimg.cc/76LZWSdh/person.jpg" alt="Marcus"/>
+          <div class="team-card-body">
+            <h5>Raju</h5>
+            <span>Head Woodworker</span>
+            <div class="team-socials">
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Priya"/>
+          <div class="team-card-body">
+            <h5>Priya Nair</h5>
+            <span>3D Visualisation Expert</span>
+            <div class="team-socials">
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BLOG ==================== -->
+<section class="blog-section" id="blog">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <span class="section-label"><i class="bi bi-journal-text me-2"></i>Insights</span>
+      <h2 class="section-title">Wood <span>Design</span> Journal</h2>
+      <div class="divider-wood mx-auto"></div>
+      <p class="section-subtitle mx-auto">Expert tips, design trends and inspiration for your next wood interior project.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="blog-card">
+          <div style="overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?w=600&q=80" alt="Blog"/>
+          </div>
+          <div class="blog-card-body">
+            <span class="blog-cat">Design Tips</span>
+            <h5>10 Ways to Bring Warmth Into Any Room with Natural Wood</h5>
+            <p>Discover how strategic use of timber elements can dramatically transform the mood and atmosphere of your living spaces...</p>
+            <div class="blog-meta">
+              <span><i class="bi bi-calendar3"></i> May 2025</span>
+              <span><i class="bi bi-clock"></i> 5 min read</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="blog-card">
+          <div style="overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Blog"/>
+          </div>
+          <div class="blog-card-body">
+            <span class="blog-cat">Sustainability</span>
+            <h5>Understanding FSC Certification: Why Sustainable Wood Matters</h5>
+            <p>A deep dive into forest stewardship, sustainable timber sourcing and why your choice of wood makes a real environmental difference...</p>
+            <div class="blog-meta">
+              <span><i class="bi bi-calendar3"></i> Apr 2025</span>
+              <span><i class="bi bi-clock"></i> 7 min read</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="blog-card">
+          <div style="overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=600&q=80" alt="Blog"/>
+          </div>
+          <div class="blog-card-body">
+            <span class="blog-cat">Trends</span>
+            <h5>2025 Wood Interior Trends: What's Hot in Natural Home Design</h5>
+            <p>From japandi minimalism to bold statement ceilings — explore the biggest wood interior design movements shaping homes this year...</p>
+            <div class="blog-meta">
+              <span><i class="bi bi-calendar3"></i> Mar 2025</span>
+              <span><i class="bi bi-clock"></i> 6 min read</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5 fade-in-up">
+      <a href="#" class="btn-primary-wood"><i class="bi bi-journal-richtext me-2"></i>Read All Articles</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <span class="section-label"><i class="bi bi-envelope-heart me-2"></i>Get In Touch</span>
+      <h2 class="section-title">Start Your <span>Project</span> Today</h2>
+      <div class="divider-wood mx-auto"></div>
+      <p class="section-subtitle mx-auto">Ready to transform your space? Fill in the form and we'll be in touch within 24 hours.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-5 fade-in-up">
+        <div class="contact-info-card">
+          <h3>Let's Create Something <em>Beautiful</em></h3>
+          <p>Whether you have a clear vision or just a spark of inspiration, our team is ready to guide you every step of the way.</p>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div>
+              <h6>Studio Address</h6>
+              <p>24 Oak Lane, Kensington, London, W8 4PT</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div>
+              <h6>Phone</h6>
+              <p>+44 (0) 20 7946 0823</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div>
+              <h6>Email</h6>
+              <p>hello@timbercraftinteriors.co.uk</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="bi bi-clock-fill"></i></div>
+            <div>
+              <h6>Studio Hours</h6>
+              <p>Mon–Fri 9:00am – 6:00pm<br/>Sat 10:00am – 4:00pm</p>
+            </div>
+          </div>
+          <div class="footer-socials mt-3">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-pinterest"></i></a>
+            <a href="#"><i class="bi bi-houzz"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 fade-in-up">
+        <div class="contact-form-card">
+          <h4 style="color:var(--charcoal);margin-bottom:1.5rem;">Book a Free Consultation</h4>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label">First Name</label>
+              <input type="text" class="form-control" placeholder="Thomas"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-control" placeholder="Harwood"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" placeholder="you@example.com"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" placeholder="+44 7700 000000"/>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Service Interested In</label>
+              <select class="form-select">
+                <option>Select a service...</option>
+                <option>Interior Design</option>
+                <option>Custom Furniture</option>
+                <option>Wood Wall Paneling</option>
+                <option>Flooring Solutions</option>
+                <option>Doors & Cabinetry</option>
+                <option>Restoration & Refinishing</option>
+                <option>Commercial Project</option>
+              </select>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Budget Range</label>
+              <select class="form-select">
+                <option>Select budget...</option>
+                <option>Under £2,000</option>
+                <option>£2,000 – £5,000</option>
+                <option>£5,000 – £15,000</option>
+                <option>£15,000 – £50,000</option>
+                <option>£50,000+</option>
+              </select>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Timeline</label>
+              <select class="form-select">
+                <option>Select timeline...</option>
+                <option>Immediately</option>
+                <option>1–3 months</option>
+                <option>3–6 months</option>
+                <option>6–12 months</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Tell Us About Your Project</label>
+              <textarea class="form-control" rows="4" placeholder="Describe your vision, space size, any inspiration or ideas you have..."></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn-primary-wood w-100 text-center" style="cursor:pointer;border:none;"><i class="bi bi-send me-2"></i>Send Enquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEWSLETTER ==================== -->
+<section class="newsletter-section">
+  <div class="container text-center">
+    <div class="fade-in-up">
+      <i class="bi bi-envelope-paper" style="font-size:2.5rem;color:rgba(255,255,255,.8);margin-bottom:1rem;display:block;"></i>
+      <h2>Get Design Inspiration in Your Inbox</h2>
+      <p>Join 12,000+ design lovers receiving monthly wood interior tips, trends and exclusive project reveals.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Enter your email address..."/>
+        <button><i class="bi bi-arrow-right me-1"></i>Subscribe Free</button>
+      </div>
+      <p style="font-size:.78rem;margin-top:1rem;opacity:.7;"><i class="bi bi-shield-check me-1"></i>No spam, unsubscribe anytime. We respect your privacy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">Timber<span>craft</span></div>
+        <p>Transforming spaces with the timeless beauty of natural wood since 2006. Luxury wood interiors handcrafted for discerning homeowners and businesses across the UK.</p>
+        <div class="footer-socials">
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-pinterest"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <div class="footer-heading">Services</div>
+        <ul class="footer-links">
+          <li><a href="#"><i class="bi bi-chevron-right"></i>Interior Design</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i>Custom Furniture</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i>Wall Paneling</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i>Wood Flooring</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i>Cabinetry</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i>Restoration</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <div class="footer-heading">Company</div>
+        <ul class="footer-links">
+          <li><a href="#"><i class="bi bi-chevron-right"></i>About Us</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i>Our Team</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i>Portfolio</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i>Blog</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i>Careers</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i>Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <div class="footer-heading">Visit Our Showroom</div>
+        <div class="contact-item mb-3">
+          <div class="contact-item-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div>
+            <p style="color:rgba(255,255,255,.7);font-size:.9rem;margin:0;">24 Oak Lane, Kensington<br/>London, W8 4PT, United Kingdom</p>
+          </div>
+        </div>
+        <div class="contact-item mb-3">
+          <div class="contact-item-icon"><i class="bi bi-telephone-fill"></i></div>
+          <div><p style="color:rgba(255,255,255,.7);font-size:.9rem;margin:0;">+44 (0) 20 7946 0823</p></div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:1rem;margin-top:1rem;">
+          <p style="font-size:.82rem;margin:0;"><i class="bi bi-award-fill me-2" style="color:var(--gold);"></i><strong style="color:#fff;">Award Winner 2024</strong> — Best Wood Interior Studio, Design Week Awards</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 kanakaraju. All rights reserved. Registered in England & Wales No. 09384712</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Scroll to top button
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scrollTop');
+    btn.classList.toggle('show', window.scrollY > 400);
+  });
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = (i * 0.08) + 's';
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+  // Portfolio filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Navbar shrink on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('.navbar');
+    if (window.scrollY > 80) {
+      nav.style.padding = '.6rem 0';
+    } else {
+      nav.style.padding = '1.1rem 0';
+    }
+  });
+</script>
+</body>
+</html>
